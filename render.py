@@ -1,9 +1,9 @@
-"""Screenshot entry/index.html at 1024x1024 and save it as entry.png.
+"""Render this folder's index.html into entry.png (1024x1024, under 1 MiB).
 
-Serves this folder on localhost, captures it with the Playwright Chromium
-bundled in ~/.cache/ms-playwright, then re-encodes with Pillow so the file
-stays comfortably under the 1 MiB gate. Static page, fixed viewport, so two
-runs produce identical bytes.
+Starts a throwaway HTTP server for the folder, screenshots the page with the
+Playwright Chromium from ~/.cache/ms-playwright, and re-encodes the shot with
+Pillow. The page is static and the viewport fixed, so repeated renders are
+byte-identical.
 """
 
 import glob
@@ -13,59 +13,59 @@ import sys
 import time
 import urllib.request
 
-FOLDER = os.path.dirname(os.path.abspath(__file__))
-PORT = 8931
-RAW = os.path.join(FOLDER, "_shot.png")
-OUT = os.path.join(FOLDER, "entry.png")
+BASE = os.path.dirname(os.path.abspath(__file__))
+PORT = 8933
+TMP_SHOT = os.path.join(BASE, "_capture.png")
+TARGET = os.path.join(BASE, "entry.png")
 
 
-def chromium_binary():
-    candidates = sorted(
+def pick_chromium():
+    found = sorted(
         glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium-*/chrome-linux/chrome"))
     )
-    if not candidates:
+    if not found:
         raise SystemExit("no chromium under ~/.cache/ms-playwright")
-    return candidates[-1]
+    return found[-1]
 
 
-def wait_for_server():
+def await_server():
     for _ in range(60):
         try:
             urllib.request.urlopen(f"http://127.0.0.1:{PORT}/index.html", timeout=1)
             return
         except Exception:
             time.sleep(0.2)
-    raise SystemExit("local server did not answer")
+    raise SystemExit("local server never answered")
 
 
 def main():
     from playwright.sync_api import sync_playwright
 
-    httpd = subprocess.Popen(
+    server = subprocess.Popen(
         [sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"],
-        cwd=FOLDER, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        cwd=BASE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     try:
-        wait_for_server()
+        await_server()
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=chromium_binary())
-            page = browser.new_page(viewport={"width": 1024, "height": 1024})
-            page.goto(f"http://127.0.0.1:{PORT}/index.html")
-            page.wait_for_timeout(700)
-            page.screenshot(path=RAW)
+            browser = pw.chromium.launch(executable_path=pick_chromium())
+            tab = browser.new_page(viewport={"width": 1024, "height": 1024})
+            tab.goto(f"http://127.0.0.1:{PORT}/index.html")
+            tab.wait_for_timeout(700)
+            tab.screenshot(path=TMP_SHOT)
             browser.close()
     finally:
-        httpd.terminate()
+        server.terminate()
 
     from PIL import Image
 
-    with Image.open(RAW) as img:
-        img.save(OUT, format="PNG", optimize=True)
-    os.remove(RAW)
-    size = os.path.getsize(OUT)
-    print(f"entry.png: {size} bytes ({size / 1024:.1f} KiB), 1024x1024")
-    if size > 1048576:
-        raise SystemExit("entry.png exceeds the 1 MiB gate")
+    with Image.open(TMP_SHOT) as shot:
+        shot.save(TARGET, format="PNG", optimize=True)
+    os.remove(TMP_SHOT)
+    n = os.path.getsize(TARGET)
+    print(f"entry.png: {n} bytes ({n / 1024:.1f} KiB), 1024x1024")
+    if n > 1048576:
+        raise SystemExit("entry.png is over the 1 MiB gate")
 
 
 if __name__ == "__main__":

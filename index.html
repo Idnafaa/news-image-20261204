@@ -6,70 +6,67 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #fff; }
-  .page { width: 1024px; height: 1024px; padding: 12px 16px 10px; font-family: Georgia, 'Times New Roman', serif; color: #111; overflow: hidden; }
-  .topline { display: flex; justify-content: space-between; font-family: Arial, Helvetica, sans-serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 1px solid #111; padding-bottom: 3px; }
-  .mast { text-align: center; padding: 6px 0 4px; border-bottom: 4px double #111; }
-  .mast h1 { font-size: 50px; letter-spacing: 2px; line-height: 1; font-weight: 900; }
-  .mast .sub { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-top: 4px; }
+  .sheet { width: 1024px; height: 1024px; padding: 12px 16px 10px; font-family: Georgia, 'Times New Roman', serif; color: #111; overflow: hidden; }
+  .topbar { display: flex; justify-content: space-between; font-family: Arial, Helvetica, sans-serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 1px solid #111; padding-bottom: 3px; }
+  .nameplate { text-align: center; padding: 6px 0 4px; border-bottom: 4px double #111; }
+  .nameplate h1 { font-size: 50px; letter-spacing: 2px; line-height: 1; font-weight: 900; }
+  .nameplate .tag { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-top: 4px; }
   .dateline { display: flex; justify-content: space-between; font-family: Arial, Helvetica, sans-serif; font-size: 10px; padding: 4px 0; border-bottom: 1px solid #111; }
   .dateline b { font-size: 12px; }
-  h2 { font-size: 15px; line-height: 1.15; }
-  p { font-size: 10.5px; line-height: 1.35; }
-  .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 8.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #a00; }
-  .src { font-family: Arial, Helvetica, sans-serif; font-size: 7.5px; color: #666; }
-  /* hero */
-  .hero { display: flex; gap: 12px; padding: 8px 0 7px; border-bottom: 1px solid #111; }
-  .hero-text { flex: 1.55; }
-  .hero-text h2 { font-size: 26px; line-height: 1.05; margin: 3px 0 4px; }
-  .hero-text p { font-size: 11px; }
-  .hero-chart { flex: 1; border: 1px solid #111; padding: 6px; }
-  .hero-chart .cap { font-family: Arial, Helvetica, sans-serif; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; text-align: center; margin-bottom: 2px; }
-  /* features */
+  .label { font-family: Arial, Helvetica, sans-serif; font-size: 8.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #a00; }
+  .attrib { font-family: Arial, Helvetica, sans-serif; font-size: 7.5px; color: #666; }
+  /* lead story */
+  .lead { display: flex; gap: 12px; padding: 8px 0 7px; border-bottom: 1px solid #111; }
+  .lead-copy { flex: 1.55; }
+  .lead-copy h2 { font-size: 26px; line-height: 1.05; margin: 3px 0 4px; }
+  .lead-copy p { font-size: 11px; line-height: 1.35; }
+  .lead-chart { flex: 1; border: 1px solid #111; padding: 6px; }
+  .lead-chart .cap { font-family: Arial, Helvetica, sans-serif; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; text-align: center; margin-bottom: 2px; }
+  /* three features */
   .features { display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px solid #111; }
-  .feat { flex: 1; border-right: 1px solid #ccc; padding-right: 10px; }
-  .feat:last-child { border-right: none; padding-right: 0; }
-  .feat h2 { font-size: 14px; margin: 2px 0 2px; }
-  .feat p { font-size: 9.5px; }
-  .scene { width: 100%; height: 44px; background: #f2f2ee; border: 1px solid #ddd; margin: 3px 0; }
-  /* briefs */
+  .feature { flex: 1; border-right: 1px solid #ccc; padding-right: 10px; }
+  .feature:last-child { border-right: none; padding-right: 0; }
+  .feature h2 { font-size: 14px; line-height: 1.15; margin: 2px 0 2px; }
+  .feature p { font-size: 9.5px; line-height: 1.35; }
+  .art { width: 100%; height: 44px; background: #f2f2ee; border: 1px solid #ddd; margin: 3px 0; }
+  /* regional briefs */
   .briefs { display: flex; gap: 10px; padding: 7px 0 6px; border-bottom: 1px solid #111; }
-  .col { flex: 1; border-right: 1px solid #ddd; padding-right: 8px; }
-  .col:last-child { border-right: none; padding-right: 0; }
-  .col h3 { font-family: Arial, Helvetica, sans-serif; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; border-bottom: 2px solid #111; padding-bottom: 2px; margin-bottom: 5px; }
-  .col h4 { font-size: 10px; line-height: 1.2; margin: 3px 0 1px; }
-  .col p { font-size: 8.5px; line-height: 1.25; }
+  .region { flex: 1; border-right: 1px solid #ddd; padding-right: 8px; }
+  .region:last-child { border-right: none; padding-right: 0; }
+  .region h3 { font-family: Arial, Helvetica, sans-serif; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; border-bottom: 2px solid #111; padding-bottom: 2px; margin-bottom: 5px; }
+  .region h4 { font-size: 10px; line-height: 1.2; margin: 3px 0 1px; }
+  .region p { font-size: 8.5px; line-height: 1.25; }
   /* sport */
   .sport { padding: 6px 0 5px; border-bottom: 1px solid #111; }
   .sport h3 { font-family: Arial, Helvetica, sans-serif; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 3px; }
-  .sport .row { display: flex; gap: 14px; font-size: 9.5px; line-height: 1.4; }
-  .sport .row div { flex: 1; }
-  .sport b { font-size: 9.5px; }
-  /* numbers */
-  .numbers { display: flex; gap: 8px; padding: 6px 0 5px; border-bottom: 3px double #111; }
-  .num { flex: 1; text-align: center; border-right: 1px solid #ddd; padding: 0 4px; }
-  .num:last-child { border-right: none; }
-  .num .v { font-size: 15px; font-weight: 900; }
-  .num .l { font-family: Arial, Helvetica, sans-serif; font-size: 7.5px; letter-spacing: 0.8px; text-transform: uppercase; color: #555; }
-  .foot { display: flex; justify-content: space-between; font-family: Arial, Helvetica, sans-serif; font-size: 8px; color: #555; padding-top: 4px; }
+  .sport .scores { display: flex; gap: 14px; font-size: 9.5px; line-height: 1.4; }
+  .sport .scores div { flex: 1; }
+  /* numbers rail */
+  .figures { display: flex; gap: 8px; padding: 6px 0 5px; border-bottom: 3px double #111; }
+  .figure { flex: 1; text-align: center; border-right: 1px solid #ddd; padding: 0 4px; }
+  .figure:last-child { border-right: none; }
+  .figure .v { font-size: 15px; font-weight: 900; }
+  .figure .l { font-family: Arial, Helvetica, sans-serif; font-size: 7.5px; letter-spacing: 0.8px; text-transform: uppercase; color: #555; }
+  .colophon { display: flex; justify-content: space-between; font-family: Arial, Helvetica, sans-serif; font-size: 8px; color: #555; padding-top: 4px; }
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="topline"><span>Vol. I &mdash; No. 338</span><span>One day &middot; every story that mattered</span><span>Price: the news itself</span></div>
-  <div class="mast">
+<div class="sheet">
+  <div class="topbar"><span>Vol. I &mdash; No. 338</span><span>One day &middot; every story that mattered</span><span>Price: the news itself</span></div>
+  <div class="nameplate">
     <h1>THE WORLD IN ONE DAY</h1>
-    <div class="sub">The planet&rsquo;s front page &mdash; written as the day happened</div>
+    <div class="tag">The planet&rsquo;s front page &mdash; written as the day happened</div>
   </div>
   <div class="dateline"><span><b>Friday, 4 December 2026</b></span><span>Edition filed 08:00 WIB &middot; 01:00 UTC &middot; stories as reported on 4 December in every time zone</span><span>40 stories</span></div>
 
-  <div class="hero">
-    <div class="hero-text">
-      <span class="kicker">Markets &middot; Lead story</span>
+  <div class="lead">
+    <div class="lead-copy">
+      <span class="label">Markets &middot; Lead story</span>
       <h2>BITCOIN CRASHES 14% AS QUANTUM FEARS SHAKE CRYPTO</h2>
-      <p>Bitcoin sank below $51,000 on Thursday, its lowest in more than two years, after America&rsquo;s biggest tech companies warned that advances in artificial intelligence and quantum computing could break the encryption that digital assets are built on. Gold jumped almost 3% past $3,740 an ounce as investors fled to safety, while US stocks ended mixed and the dollar hit a 21-month high. <span class="src">Reuters &middot; BBC &middot; AiCoin</span></p>
-      <p>South Korea postponed its crypto income tax for a fourth time, to 2029, even as BlackRock-linked wallets took in 3,111 BTC. The Trump family&rsquo;s World Liberty token slid to about one cent, with investor losses near $1.84bn. <span class="src">AiCoin &middot; Reuters</span></p>
+      <p>Bitcoin sank below $51,000 on Thursday, its lowest in more than two years, after America&rsquo;s biggest tech companies warned that advances in artificial intelligence and quantum computing could break the encryption that digital assets are built on. Gold jumped almost 3% past $3,740 an ounce as investors fled to safety, while US stocks ended mixed and the dollar hit a 21-month high. <span class="attrib">Reuters &middot; BBC &middot; AiCoin</span></p>
+      <p>South Korea postponed its crypto income tax for a fourth time, to 2029, even as BlackRock-linked wallets took in 3,111 BTC. The Trump family&rsquo;s World Liberty token slid to about one cent, with investor losses near $1.84bn. <span class="attrib">AiCoin &middot; Reuters</span></p>
     </div>
-    <div class="hero-chart">
+    <div class="lead-chart">
       <div class="cap">Bitcoin, Thursday &mdash; down ~14% in a day</div>
       <svg width="100%" height="100" viewBox="0 0 300 118">
         <line x1="0" y1="20" x2="300" y2="20" stroke="#ddd"/><line x1="0" y1="60" x2="300" y2="60" stroke="#ddd"/><line x1="0" y1="100" x2="300" y2="100" stroke="#ddd"/>
@@ -83,145 +80,145 @@
   </div>
 
   <div class="features">
-    <div class="feat">
-      <span class="kicker">Technology &middot; Washington</span>
+    <div class="feature">
+      <span class="label">Technology &middot; Washington</span>
       <h2>Huang grilled: chips &ldquo;smuggled into China&rdquo;</h2>
-      <svg class="scene" viewBox="0 0 300 54"><rect x="0" y="0" width="300" height="54" fill="#eef"/><rect x="120" y="12" width="60" height="30" fill="#223" stroke="#111"/><circle cx="150" cy="27" r="7" fill="#8af"/><text x="10" y="48" font-size="9" font-family="Arial" fill="#333">Nvidia chief faces the US Senate</text></svg>
-      <p>Nvidia CEO Jensen Huang told a bruising Senate hearing that AI chips were smuggled into China, admitted an affair with an employee, and faced claims his top lawyer contradicted him. Lawmakers are weighing a vote to shut Chinese carmakers out of the US market. <span class="src">BBC &middot; Reuters &middot; CNBC</span></p>
+      <svg class="art" viewBox="0 0 300 44"><rect x="0" y="0" width="300" height="44" fill="#eef"/><rect x="120" y="8" width="60" height="26" fill="#223" stroke="#111"/><circle cx="150" cy="21" r="6" fill="#8af"/><text x="10" y="39" font-size="9" font-family="Arial" fill="#333">Nvidia chief faces the US Senate</text></svg>
+      <p>Nvidia CEO Jensen Huang told a bruising Senate hearing that AI chips were smuggled into China, admitted an affair with an employee, and faced claims his top lawyer contradicted him. Lawmakers are weighing a vote to shut Chinese carmakers out of the US market. <span class="attrib">BBC &middot; Reuters &middot; CNBC</span></p>
     </div>
-    <div class="feat">
-      <span class="kicker">War &middot; Kyiv</span>
+    <div class="feature">
+      <span class="label">War &middot; Kyiv</span>
       <h2>Kyiv shopping centre hit as deadly wave goes on</h2>
-      <svg class="scene" viewBox="0 0 300 54"><rect x="0" y="0" width="300" height="54" fill="#fee"/><rect x="20" y="18" width="34" height="36" fill="#999"/><rect x="60" y="8" width="30" height="46" fill="#777"/><rect x="96" y="24" width="40" height="30" fill="#999"/><polygon points="150,54 170,10 190,54" fill="#c66"/><text x="200" y="48" font-size="9" font-family="Arial" fill="#333">4 killed in mall strike</text></svg>
-      <p>Russia struck a Kyiv shopping centre, killing four, in a wave of attacks that killed at least 21 and damaged the German embassy and the historic opera house. Zelenskyy called it &ldquo;a despicable act of Russian terror&rdquo; and again appealed for Patriot interceptors. <span class="src">BBC &middot; Reuters</span></p>
+      <svg class="art" viewBox="0 0 300 44"><rect x="0" y="0" width="300" height="44" fill="#fee"/><rect x="20" y="14" width="34" height="30" fill="#999"/><rect x="60" y="6" width="30" height="38" fill="#777"/><rect x="96" y="18" width="40" height="26" fill="#999"/><polygon points="150,44 170,8 190,44" fill="#c66"/><text x="200" y="39" font-size="9" font-family="Arial" fill="#333">4 killed in mall strike</text></svg>
+      <p>Russia struck a Kyiv shopping centre, killing four, in a wave of attacks that killed at least 21 and damaged the German embassy and the historic opera house. Zelenskyy called it &ldquo;a despicable act of Russian terror&rdquo; and again appealed for Patriot interceptors. <span class="attrib">BBC &middot; Reuters</span></p>
     </div>
-    <div class="feat">
-      <span class="kicker">Diplomacy &middot; Beijing</span>
+    <div class="feature">
+      <span class="label">Diplomacy &middot; Beijing</span>
       <h2>Kim arrives by armoured train for Xi summit</h2>
-      <svg class="scene" viewBox="0 0 300 54"><rect x="0" y="0" width="300" height="54" fill="#efe"/><rect x="30" y="20" width="240" height="18" fill="#244"/><circle cx="60" cy="40" r="6" fill="#111"/><circle cx="240" cy="40" r="6" fill="#111"/><text x="30" y="14" font-size="9" font-family="Arial" fill="#333">First state visit to China</text></svg>
-      <p>Kim Jong Un arrived in Beijing by armoured train for his first state visit to China, holding talks with Xi Jinping, who pledged &ldquo;steadfast support&rdquo;. The readout omitted denuclearisation. South Korea said China has not accepted the North as a nuclear weapons state. <span class="src">BBC &middot; Reuters &middot; Yonhap</span></p>
+      <svg class="art" viewBox="0 0 300 44"><rect x="0" y="0" width="300" height="44" fill="#efe"/><rect x="30" y="16" width="240" height="15" fill="#244"/><circle cx="60" cy="33" r="5" fill="#111"/><circle cx="240" cy="33" r="5" fill="#111"/><text x="30" y="12" font-size="9" font-family="Arial" fill="#333">First state visit to China</text></svg>
+      <p>Kim Jong Un arrived in Beijing by armoured train for his first state visit to China, holding talks with Xi Jinping, who pledged &ldquo;steadfast support&rdquo;. The readout omitted denuclearisation. South Korea said China has not accepted the North as a nuclear weapons state. <span class="attrib">BBC &middot; Reuters &middot; Yonhap</span></p>
     </div>
   </div>
 
   <div class="briefs">
-    <div class="col">
+    <div class="region">
       <h3>Europe</h3>
       <h4>Eurozone inflation eases to 3.7%</h4>
-      <p>November flash estimate down from 4.0%; an ECB hike is expected on 17 Dec, priced at 98%. <span class="src">Reuters</span></p>
+      <p>November flash estimate down from 4.0%; an ECB hike is expected on 17 Dec, priced at 98%. <span class="attrib">Reuters</span></p>
       <h4>Spain: PP first, Vox majority</h4>
-      <p>Provisional result gives the right a majority; S&aacute;nchez resigns as Socialist leader. <span class="src">Argus</span></p>
+      <p>Provisional result gives the right a majority; S&aacute;nchez resigns as Socialist leader. <span class="attrib">Argus</span></p>
       <h4>Norway ousts Nobel chair</h4>
-      <p>Ruling party removes the head of the Nobel Peace Prize committee. <span class="src">BBC</span></p>
+      <p>Ruling party removes the head of the Nobel Peace Prize committee. <span class="attrib">BBC</span></p>
       <h4>Denmark joins French shield</h4>
-      <p>Copenhagen signs up to French nuclear deterrence as US ties fray. <span class="src">Reuters</span></p>
+      <p>Copenhagen signs up to French nuclear deterrence as US ties fray. <span class="attrib">Reuters</span></p>
       <h4>Berlin&rsquo;s double move</h4>
-      <p>Germany invites a Russian diplomat while pledging more missiles to Ukraine. <span class="src">Reuters</span></p>
+      <p>Germany invites a Russian diplomat while pledging more missiles to Ukraine. <span class="attrib">Reuters</span></p>
       <h4>BBC levy floated</h4>
-      <p>Burnham revives a household levy to replace the licence fee. <span class="src">Guardian</span></p>
+      <p>Burnham revives a household levy to replace the licence fee. <span class="attrib">Guardian</span></p>
     </div>
-    <div class="col">
+    <div class="region">
       <h3>Middle East &amp; Africa</h3>
       <h4>UAE quits Sudan Quad</h4>
-      <p>Abu Dhabi leaves the mediation group with immediate effect; Khartoum welcomes the move. <span class="src">Reuters</span></p>
+      <p>Abu Dhabi leaves the mediation group with immediate effect; Khartoum welcomes the move. <span class="attrib">Reuters</span></p>
       <h4>Gaza force approved</h4>
-      <p>Israel&rsquo;s cabinet approves 4,000 stabilisation troops under US pressure; Moroccan and Ugandan units expected first. <span class="src">Reuters</span></p>
+      <p>Israel&rsquo;s cabinet approves 4,000 stabilisation troops under US pressure; Moroccan and Ugandan units expected first. <span class="attrib">Reuters</span></p>
       <h4>West Bank churches attacked</h4>
-      <p>Churches in Taybeh and Aboud targeted, allegedly by settlers. <span class="src">Reuters</span></p>
+      <p>Churches in Taybeh and Aboud targeted, allegedly by settlers. <span class="attrib">Reuters</span></p>
       <h4>Syrian naval chief killed</h4>
-      <p>Damascus says he died in a Saudi exercise as Houthis claim strikes on two Saudi bases. <span class="src">BBC</span></p>
+      <p>Damascus says he died in a Saudi exercise as Houthis claim strikes on two Saudi bases. <span class="attrib">BBC</span></p>
       <h4>Abiy set for presidency</h4>
-      <p>Ethiopia backs plans for PM Abiy Ahmed to become president. <span class="src">BBC</span></p>
+      <p>Ethiopia backs plans for PM Abiy Ahmed to become president. <span class="attrib">BBC</span></p>
       <h4>Nepal&rsquo;s flood toll: 5,366</h4>
-      <p>3,915 missing since the August floods are declared dead. <span class="src">Reuters</span></p>
+      <p>3,915 missing since the August floods are declared dead. <span class="attrib">Reuters</span></p>
       <h4>Myanmar bus crash: 24 dead</h4>
-      <p>Bus carrying students and staff plunges into a ravine. <span class="src">Air Media</span></p>
+      <p>Bus carrying students and staff plunges into a ravine. <span class="attrib">Air Media</span></p>
       <h4>UN: $2.8bn for hunger</h4>
-      <p>Guterres appeals over famine risk in the Horn of Africa. <span class="src">UN</span></p>
+      <p>Guterres appeals over famine risk in the Horn of Africa. <span class="attrib">UN</span></p>
     </div>
-    <div class="col">
+    <div class="region">
       <h3>Asia-Pacific</h3>
       <h4>Indonesia&rsquo;s $200bn claim</h4>
-      <p>Prabowo says new rare earth reserves worth over $200bn were found in the past month &mdash; no location or method given. <span class="src">Reuters</span></p>
+      <p>Prabowo says new rare earth reserves worth over $200bn were found in the past month &mdash; no location or method given. <span class="attrib">Reuters</span></p>
       <h4>India passes women&rsquo;s bills</h4>
-      <p>Parliament passes the 132nd Amendment, Delimitation Bill and UT Laws Bill. <span class="src">Jagran</span></p>
+      <p>Parliament passes the 132nd Amendment, Delimitation Bill and UT Laws Bill. <span class="attrib">Jagran</span></p>
       <h4>India PMI at 5-month high</h4>
-      <p>Composite PMI 56.6; services 56.0, strongest since June. <span class="src">HSBC</span></p>
+      <p>Composite PMI 56.6; services 56.0, strongest since June. <span class="attrib">HSBC</span></p>
       <h4>Korea fund fires first shot</h4>
-      <p>Seoul activates its stock stabilisation fund for the first time in 18 years; KOSPI jumps 6.21% to 5,221. <span class="src">Reuters</span></p>
+      <p>Seoul activates its stock stabilisation fund for the first time in 18 years; KOSPI jumps 6.21% to 5,221. <span class="attrib">Reuters</span></p>
       <h4>China to rule robot romance</h4>
-      <p>Beijing seeks to regulate relationships between humans and robots. <span class="src">BBC</span></p>
+      <p>Beijing seeks to regulate relationships between humans and robots. <span class="attrib">BBC</span></p>
       <h4>Microdrama crackdown</h4>
-      <p>China curbs &ldquo;bossy CEO&rdquo; and time-travel tropes as the genre booms. <span class="src">BBC</span></p>
+      <p>China curbs &ldquo;bossy CEO&rdquo; and time-travel tropes as the genre booms. <span class="attrib">BBC</span></p>
       <h4>Gukesh held in game 7</h4>
-      <p>World champion draws with Sindarov in Geneva. <span class="src">myKhel</span></p>
+      <p>World champion draws with Sindarov in Geneva. <span class="attrib">myKhel</span></p>
       <h4>Abhishek&rsquo;s 140 off 52</h4>
-      <p>Punjab post a record 326/7 against Mumbai in the Syed Mushtaq Ali Trophy. <span class="src">myKhel</span></p>
+      <p>Punjab post a record 326/7 against Mumbai in the Syed Mushtaq Ali Trophy. <span class="attrib">myKhel</span></p>
       <h4>India chase 303 on last day</h4>
-      <p>Record 418 target vs New Zealand; rain leaves the series level 0-0. <span class="src">SportzCraazy</span></p>
+      <p>Record 418 target vs New Zealand; rain leaves the series level 0-0. <span class="attrib">SportzCraazy</span></p>
     </div>
-    <div class="col">
+    <div class="region">
       <h3>Americas</h3>
       <h4>Fort Hood execution cleared</h4>
-      <p>US appeals court clears the way for Nidal Hasan&rsquo;s execution, set for 5 Dec by firing squad. <span class="src">Reuters</span></p>
+      <p>US appeals court clears the way for Nidal Hasan&rsquo;s execution, set for 5 Dec by firing squad. <span class="attrib">Reuters</span></p>
       <h4>US jobs data beats hopes</h4>
-      <p>Jobless claims 181,000 vs 195,000 expected; a Fed hike on 9 Dec is priced at 95%. <span class="src">AiCoin</span></p>
+      <p>Jobless claims 181,000 vs 195,000 expected; a Fed hike on 9 Dec is priced at 95%. <span class="attrib">AiCoin</span></p>
       <h4>10-year yield tops 5%</h4>
-      <p>US Treasuries sell off as traders brace for faster Fed hikes. <span class="src">Reuters</span></p>
+      <p>US Treasuries sell off as traders brace for faster Fed hikes. <span class="attrib">Reuters</span></p>
       <h4>Canada hit by AI cyberattack</h4>
-      <p>Government networks attacked; arms export portal hit. <span class="src">Reuters</span></p>
+      <p>Government networks attacked; arms export portal hit. <span class="attrib">Reuters</span></p>
       <h4>Paraguay ex-first lady held</h4>
-      <p>Leticia Ocampos under house arrest over the ueno bank collapse. <span class="src">Reuters</span></p>
+      <p>Leticia Ocampos under house arrest over the ueno bank collapse. <span class="attrib">Reuters</span></p>
       <h4>Chinese cars face US ban</h4>
-      <p>US lawmakers move toward a vote to shut Chinese automakers out. <span class="src">Substack</span></p>
+      <p>US lawmakers move toward a vote to shut Chinese automakers out. <span class="attrib">Substack</span></p>
     </div>
-    <div class="col">
+    <div class="region">
       <h3>Business &amp; Tech</h3>
       <h4>Record El Ni&ntilde;o peaks</h4>
-      <p>Strongest ever recorded set to peak Dec&ndash;Jan and persist into 2027, pushing global temperatures to new heights. <span class="src">UN &middot; BBC</span></p>
+      <p>Strongest ever recorded set to peak Dec&ndash;Jan and persist into 2027, pushing global temperatures to new heights. <span class="attrib">UN &middot; BBC</span></p>
       <h4>Tech&rsquo;s quantum alarm</h4>
-      <p>Apple, Google, Microsoft, Amazon, OpenAI, Anthropic and Oracle jointly urge faster post-quantum encryption after an NSA warning. <span class="src">Reuters</span></p>
+      <p>Apple, Google, Microsoft, Amazon, OpenAI, Anthropic and Oracle jointly urge faster post-quantum encryption after an NSA warning. <span class="attrib">Reuters</span></p>
       <h4>Claude cracks the maths</h4>
-      <p>Anthropic says experimental Claude models solved part of the maths behind two post-quantum standards. <span class="src">Reuters</span></p>
+      <p>Anthropic says experimental Claude models solved part of the maths behind two post-quantum standards. <span class="attrib">Reuters</span></p>
       <h4>Nvidia down 18% in 2026</h4>
-      <p>Shares flat after Wednesday&rsquo;s pullback amid the chip probe. <span class="src">Reuters</span></p>
+      <p>Shares flat after Wednesday&rsquo;s pullback amid the chip probe. <span class="attrib">Reuters</span></p>
       <h4>BMW pays $23.7m</h4>
-      <p>Settles US claims it dodged customs duties on X7 roof rails. <span class="src">DoJ</span></p>
+      <p>Settles US claims it dodged customs duties on X7 roof rails. <span class="attrib">DoJ</span></p>
       <h4>Cintas deal challenged</h4>
-      <p>FTC and states sue to block the $5.5bn UniFirst takeover. <span class="src">Reuters</span></p>
+      <p>FTC and states sue to block the $5.5bn UniFirst takeover. <span class="attrib">Reuters</span></p>
       <h4>Billionaires pass 3,000</h4>
-      <p>Wealth reaches nearly $20 trillion, a new count finds. <span class="src">Reuters</span></p>
+      <p>Wealth reaches nearly $20 trillion, a new count finds. <span class="attrib">Reuters</span></p>
     </div>
   </div>
 
   <div class="sport">
     <h3>Sport &mdash; last night&rsquo;s results</h3>
-    <div class="row">
-      <div><b>Newcastle 2&ndash;1 Man Utd.</b> Barnes brace; United&rsquo;s third straight league defeat under Pochettino. <span class="src">myKhel</span></div>
-      <div><b>Tottenham 1&ndash;1 Fulham.</b> Muniz strike earns Spurs a draw. <span class="src">SportzCraazy</span></div>
-      <div><b>Liverpool 2&ndash;1 Sunderland; Man City 2&ndash;0 Leeds; Chelsea 2&ndash;1 Palace; Arsenal 1&ndash;1 Brentford.</b> <span class="src">Aktualita</span></div>
-      <div><b>Real Madrid 4&ndash;0 Real Sociedad; Barcelona 2&ndash;1 Atl&eacute;tico.</b> <span class="src">Aktualita</span></div>
-      <div><b>Frankfurt 5&ndash;2 Dortmund; Leipzig edge Leverkusen 5&ndash;4</b> in the DFB Pokal. <span class="src">Aktualita</span></div>
-      <div><b>Persib 1&ndash;0 Viettel.</b> Perfect 18 points in ACL Two group. <span class="src">Aktualita</span></div>
-      <div><b>Australia beat England by 33 runs;</b> England take the T20 series 3&ndash;2. <span class="src">Shah Gul Ghani</span></div>
-      <div><b>Norway 2&ndash;1 Wales</b> in the Women&rsquo;s World Cup play-off first leg. <span class="src">SportzCraazy</span></div>
-      <div><b>Gagan Narang</b> confirmed as next IOA president. <span class="src">Jagran</span></div>
+    <div class="scores">
+      <div><b>Newcastle 2&ndash;1 Man Utd.</b> Barnes brace; United&rsquo;s third straight league defeat under Pochettino. <span class="attrib">myKhel</span></div>
+      <div><b>Tottenham 1&ndash;1 Fulham.</b> Muniz strike earns Spurs a draw. <span class="attrib">SportzCraazy</span></div>
+      <div><b>Liverpool 2&ndash;1 Sunderland; Man City 2&ndash;0 Leeds; Chelsea 2&ndash;1 Palace; Arsenal 1&ndash;1 Brentford.</b> <span class="attrib">Aktualita</span></div>
+      <div><b>Real Madrid 4&ndash;0 Real Sociedad; Barcelona 2&ndash;1 Atl&eacute;tico.</b> <span class="attrib">Aktualita</span></div>
+      <div><b>Frankfurt 5&ndash;2 Dortmund; Leipzig edge Leverkusen 5&ndash;4</b> in the DFB Pokal. <span class="attrib">Aktualita</span></div>
+      <div><b>Persib 1&ndash;0 Viettel.</b> Perfect 18 points in ACL Two group. <span class="attrib">Aktualita</span></div>
+      <div><b>Australia beat England by 33 runs;</b> England take the T20 series 3&ndash;2. <span class="attrib">Shah Gul Ghani</span></div>
+      <div><b>Norway 2&ndash;1 Wales</b> in the Women&rsquo;s World Cup play-off first leg. <span class="attrib">SportzCraazy</span></div>
+      <div><b>Gagan Narang</b> confirmed as next IOA president. <span class="attrib">Jagran</span></div>
     </div>
   </div>
 
-  <div class="numbers">
-    <div class="num"><div class="v">&minus;14%</div><div class="l">Bitcoin, one day</div></div>
-    <div class="num"><div class="v">$3,740</div><div class="l">Gold / oz, +2.19%</div></div>
-    <div class="num"><div class="v">5,221</div><div class="l">KOSPI, +6.21%</div></div>
-    <div class="num"><div class="v">3.7%</div><div class="l">Eurozone inflation</div></div>
-    <div class="num"><div class="v">181k</div><div class="l">US jobless claims</div></div>
-    <div class="num"><div class="v">5,366</div><div class="l">Nepal flood toll</div></div>
-    <div class="num"><div class="v">$2.8bn</div><div class="l">UN hunger appeal</div></div>
-    <div class="num"><div class="v">3,000+</div><div class="l">Billionaires</div></div>
-    <div class="num"><div class="v">105.1</div><div class="l">Dollar index</div></div>
-    <div class="num"><div class="v">5.02%</div><div class="l">US 10-yr yield</div></div>
+  <div class="figures">
+    <div class="figure"><div class="v">&minus;14%</div><div class="l">Bitcoin, one day</div></div>
+    <div class="figure"><div class="v">$3,740</div><div class="l">Gold / oz, +2.19%</div></div>
+    <div class="figure"><div class="v">5,221</div><div class="l">KOSPI, +6.21%</div></div>
+    <div class="figure"><div class="v">3.7%</div><div class="l">Eurozone inflation</div></div>
+    <div class="figure"><div class="v">181k</div><div class="l">US jobless claims</div></div>
+    <div class="figure"><div class="v">5,366</div><div class="l">Nepal flood toll</div></div>
+    <div class="figure"><div class="v">$2.8bn</div><div class="l">UN hunger appeal</div></div>
+    <div class="figure"><div class="v">3,000+</div><div class="l">Billionaires</div></div>
+    <div class="figure"><div class="v">105.1</div><div class="l">Dollar index</div></div>
+    <div class="figure"><div class="v">5.02%</div><div class="l">US 10-yr yield</div></div>
   </div>
 
-  <div class="foot"><span>Sources: Reuters &middot; BBC &middot; AiCoin &middot; HSBC &middot; UN &middot; ADB &middot; myKhel &middot; SportzCraazy &middot; Aktualita &middot; Jagran &middot; The Guardian</span><span>THE WORLD IN ONE DAY &mdash; Friday, 4 December 2026 &middot; all times WIB unless stated</span></div>
+  <div class="colophon"><span>Sources: Reuters &middot; BBC &middot; AiCoin &middot; HSBC &middot; UN &middot; ADB &middot; myKhel &middot; SportzCraazy &middot; Aktualita &middot; Jagran &middot; The Guardian</span><span>THE WORLD IN ONE DAY &mdash; Friday, 4 December 2026 &middot; all times WIB unless stated</span></div>
 </div>
 </body>
 </html>
